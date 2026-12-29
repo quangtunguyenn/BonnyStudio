@@ -12,6 +12,8 @@ export type Pinned = {
   timeline: gsap.core.Timeline;
   trigger: ScrollTrigger;
   folded: boolean;
+  /** Khung đứng yên thấp hơn một màn hình (About): gập bằng thuộc tính data-folded, track còn đúng bằng khung này. */
+  pane?: HTMLElement;
   /** Hero: về tới đầu trang thì tự chạy ngược nhanh về hình ban đầu. */
   rewindAtTop?: boolean;
 };
@@ -30,6 +32,7 @@ export function pinOnce(pin: Omit<Pinned, "folded">) {
     release: () => {
       pins.delete(item);
       item.track.style.height = "";
+      item.track.removeAttribute("data-folded");
     },
   };
 }
@@ -39,7 +42,7 @@ export function watchDirection({ gsap, ScrollTrigger }: Kit, lenis: Lenis) {
   let busyUntil = 0;
 
   // Hero nằm sát đầu trang: gập quá sớm sẽ đưa trang về vị trí 0 và bị hiểu là khách đã về đầu trang
-  const isPast = (p: Pinned) => p.track.getBoundingClientRect().bottom <= (p.rewindAtTop ? window.innerHeight * 0.6 : window.innerHeight + 1);
+  const isPast = (p: Pinned) => p.track.getBoundingClientRect().bottom <= (p.pane ? p.pane.getBoundingClientRect().bottom + 1 : p.rewindAtTop ? window.innerHeight * 0.6 : window.innerHeight + 1);
 
   const fold = (except?: Element | null) => {
     const y = window.scrollY;
@@ -51,7 +54,8 @@ export function watchDirection({ gsap, ScrollTrigger }: Kit, lenis: Lenis) {
       p.folded = true;
       p.trigger.disable(false);
       gsap.to(p.timeline, { progress: 1, duration: 0.4, ease: "power2.out", overwrite: true });
-      p.track.style.height = "100svh";
+      if (p.pane) p.track.setAttribute("data-folded", "");
+      else p.track.style.height = "100svh";
       shift += before - p.track.offsetHeight;
     });
     if (!shift) return false;
@@ -74,6 +78,7 @@ export function watchDirection({ gsap, ScrollTrigger }: Kit, lenis: Lenis) {
       if (!below && !top) return;
       p.folded = false;
       p.track.style.height = "";
+      p.track.removeAttribute("data-folded");
       changed = true;
       // enable() tự refresh sẽ trả trang về vị trí cuộn cũ, nên tắt phần đó và refresh chung một lần
       const arm = () => p.trigger.enable(true, false);

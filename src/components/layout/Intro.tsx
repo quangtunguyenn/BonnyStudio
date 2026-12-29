@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { lockScroll } from "@/components/providers/SmoothScroll";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { settled } from "@/lib/scene";
 
 /** Nét bút đi theo logo (khung 1398 × 835). Nét to hơn chữ, mặt nạ logo cắt lại thành đúng hình logo. time, at: giây. */
 const strokes = [
@@ -45,7 +46,6 @@ export function Intro() {
           onComplete: () => {
             root.current!.style.display = "none";
             lockScroll(false);
-            ScrollTrigger.refresh();
           },
         })
         .fromTo(panel, { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: frame, ...move }, 0)
@@ -68,7 +68,8 @@ export function Intro() {
         .to(panel, { autoAlpha: 0, duration: 0.3 }, 1.4);
 
       const pens = logo.getAnimations({ subtree: true });
-      Promise.allSettled(pens.map((a) => a.finished)).then(safe!(() => void tl.play()));
+      // Logo viết xong và mọi hiệu ứng bên dưới đã dựng: phần co lại không còn việc nào chen vào
+      Promise.allSettled([settled(), ...pens.map((a) => a.finished)]).then(safe!(() => void tl.play()));
 
       const hurry = () => {
         pens.forEach((a) => a.updatePlaybackRate(3));

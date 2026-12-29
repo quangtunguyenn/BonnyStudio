@@ -5,7 +5,8 @@ import { Photo } from "@/components/ui/Photo";
 import { scrollToY } from "@/components/providers/SmoothScroll";
 import { services } from "@/data/content";
 import { CLOUD } from "@/lib/cloud";
-import { gsap, NARROW, useGSAP, WIDE } from "@/lib/gsap";
+import { gsap, NARROW, WIDE } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 import { pinOnce } from "@/lib/one-way";
 import { chooseService } from "@/lib/pick";
 
@@ -20,7 +21,7 @@ export function Steps() {
   const go = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
 
-  useGSAP(
+  useScene(
     () => {
       const q = gsap.utils.selector(track);
       const mm = gsap.matchMedia();
@@ -54,7 +55,7 @@ export function Steps() {
       });
       return () => mm.revert();
     },
-    { scope: track },
+    track,
   );
 
   return (

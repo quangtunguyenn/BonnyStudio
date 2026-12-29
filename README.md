@@ -32,10 +32,12 @@ Thêm concept: khai ảnh trong `scripts/build-images.mjs`, chạy `npm run imag
 - `Header.tsx`: thanh nav nổi, luôn đứng yên khi cuộn.
 - `Hero.tsx`: mây nở ra tới khi ảnh phủ kín màn hình.
 - `Season.tsx`: cánh cửa gỗ mở theo cuộn, đèn lồng đung đưa.
+- `About.tsx`: câu giới thiệu đứng lại cho chữ hiện dần, hiện đủ rồi giữ thêm để kịp đọc.
 - `Steps.tsx`: mây leo thước đo chiều cao qua bốn buổi chụp.
 - `Concepts.tsx`: phông giấy kéo xuống khi đổi concept.
 - `components/providers/Motion.tsx`: hiệu ứng chung (`data-split`, `data-rise`, `data-zoom`, `data-edge`, `data-doodle`).
-- Phần giữ màn hình chỉ kéo dài khi cuộn xuống, cuộn lên không phải tua lại (`src/lib/one-way.ts`). Điện thoại không giữ cuộn.
+- Phần giữ màn hình chỉ kéo dài khi cuộn xuống, cuộn lên không phải tua lại (`src/lib/one-way.ts`). Điện thoại chỉ giữ cuộn ở câu giới thiệu.
+- `src/lib/scene.ts`: xếp hàng việc dựng hiệu ứng, mỗi khung hình vài mili giây, để màn mở đầu không khựng. Section mới dùng `useScene` thay cho `useGSAP`.
 - Hiệu ứng luôn chạy, không theo `prefers-reduced-motion` (yêu cầu của dự án).
 
 ## Cần studio xác nhận trước khi chạy thật

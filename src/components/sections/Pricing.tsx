@@ -4,13 +4,14 @@ import { useRef } from "react";
 import { Doodle } from "@/components/ui/Doodle";
 import { Photo } from "@/components/ui/Photo";
 import { packages } from "@/data/content";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 import { chooseService } from "@/lib/pick";
 
 /** Bảng giá dạng thực đơn: mỗi dòng một gói, ảnh trong khung mây, giá đếm lên khi cuộn tới. */
 export function Pricing() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(
+  useScene(
     () => {
       gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row) => {
         const q = gsap.utils.selector(row);
@@ -24,7 +25,7 @@ export function Pricing() {
           .to(count, { v: end, duration: 1.3, ease: "power2.out", onUpdate: () => void (price.textContent = `${Math.round(count.v)}K`) }, 0.1);
       });
     },
-    { scope: root },
+    root,
   );
   return (
     <section ref={root} id="bang-gia" className="grain gutter room relative">

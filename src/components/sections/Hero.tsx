@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { Rating } from "@/components/ui/Rating";
 import { CLOUD, cloudPath } from "@/lib/cloud";
-import { gsap, NARROW, useGSAP, WIDE } from "@/lib/gsap";
+import { gsap, NARROW, WIDE } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 import { pinOnce } from "@/lib/one-way";
 
 const RATIO = 1.5; // ảnh hero 3:2
@@ -14,7 +15,7 @@ const alt = "Bé sơ sinh mặc đồ cừu trắng ngủ ngon trong chiếc gh�
 export function Hero() {
   const track = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useScene(
     () => {
       const q = gsap.utils.selector(track);
       const mm = gsap.matchMedia();
@@ -71,7 +72,7 @@ export function Hero() {
       });
       return () => mm.revert();
     },
-    { scope: track },
+    track,
   );
 
   return (

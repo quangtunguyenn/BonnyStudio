@@ -5,7 +5,8 @@ import { Doodle } from "@/components/ui/Doodle";
 import { Photo, ratioOf, type PhotoName } from "@/components/ui/Photo";
 import { Rating } from "@/components/ui/Rating";
 import { site } from "@/data/site";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 
 const rows: PhotoName[][] = [
   ["wall/tet", "wall/cookies", "wall/phuc-xuan", "wall/astro", "wall/autumn", "wall/sheep", "wall/special", "wall/polaroid", "wall/smiles", "wall/van-phuc"],
@@ -15,7 +16,7 @@ const rows: PhotoName[][] = [
 /** Tường bài đăng thật của studio trên Facebook. Hai hàng trôi ngược nhau, cuộn nhanh thì trôi nhanh. */
 export function Wall() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(
+  useScene(
     () => {
       const loops = gsap.utils.toArray<HTMLElement>("[data-lane]").map((lane, i) => gsap.fromTo(lane, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 70, ease: "none", repeat: -1, paused: true }));
       const rush = { v: 1 };
@@ -32,7 +33,7 @@ export function Wall() {
         },
       });
     },
-    { scope: root },
+    root,
   );
 
   return (

@@ -9,7 +9,7 @@ import { branches, host, site } from "@/data/site";
 import "./globals.css";
 
 // Petrona: serif nét mềm, dấu tiếng Việt gọn. Wix Madefor Text: tròn trịa như chữ STUDIO trong logo, dễ đọc ở cỡ nhỏ.
-const serif = Petrona({ subsets: ["latin", "vietnamese"], variable: "--font-petrona" });
+const serif = Petrona({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-petrona" });
 const sans = Wix_Madefor_Text({ subsets: ["latin", "vietnamese"], variable: "--font-madefor" });
 
 const title = `${site.name} | Chụp ảnh sơ sinh, bé và gia đình tại Hà Nội, Uông Bí`;

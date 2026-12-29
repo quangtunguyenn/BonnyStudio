@@ -4,12 +4,13 @@ import { useRef } from "react";
 import { Doodle } from "@/components/ui/Doodle";
 import { process } from "@/data/content";
 import { CLOUD } from "@/lib/cloud";
-import { gsap, NARROW, useGSAP, WIDE } from "@/lib/gsap";
+import { gsap, NARROW, WIDE } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 
 /** Năm bước của một buổi chụp. Một sợi len chạy qua các bước, cuộn tới đâu sợi len dài tới đó. */
 export function Process() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(
+  useScene(
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
@@ -22,7 +23,7 @@ export function Process() {
       });
       return () => mm.revert();
     },
-    { scope: root },
+    root,
   );
   return (
     <section ref={root} className="grain relative overflow-clip bg-wool py-(--room)">

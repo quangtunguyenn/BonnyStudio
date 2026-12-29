@@ -28,7 +28,7 @@
   --bar-gap: 0.75rem;
   --bar: 3.75rem;
   --head: 5.25rem;
-  --room: clamp(4.5rem, 2.8rem + 6vw, 9rem);
+  --room: clamp(3.75rem, 2.6rem + 4.2vw, 7.25rem);
 }
 
 /* Khớp với hằng WIDE trong src/lib/gsap.ts */
@@ -397,17 +397,17 @@ html[data-intro] :is([data-nav-logo], [data-nav-item]) {
 }
 /* Vân giấy mịn cho các phần nền sáng */
 /* Câu giới thiệu: khung đứng yên trong lúc chữ hiện dần (About.tsx) */
-.story-track {
-  height: 200svh;
+.story-track::after {
+  content: "";
+  display: block;
+  height: 110svh;
+}
+.story-track[data-folded]::after {
+  height: 0;
 }
 .story-pane {
   position: sticky;
-  top: 0;
-  display: grid;
-  align-content: center;
-  min-height: 100svh;
-  padding-top: var(--head);
-  padding-bottom: 1rem;
+  top: 24svh;
 }
 .grain {
   background-image: url("/paper.webp");

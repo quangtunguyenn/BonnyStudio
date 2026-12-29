@@ -4,7 +4,8 @@ import { useRef, useSyncExternalStore } from "react";
 import { CloudEdge } from "@/components/ui/CloudEdge";
 import { Photo } from "@/components/ui/Photo";
 import { season } from "@/data/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 import { chooseService, toggleConcept } from "@/lib/pick";
 
 const cards = [
@@ -30,7 +31,7 @@ export function Season() {
   const root = useRef<HTMLElement>(null);
   const days = useSyncExternalStore(subscribe, daysLeft, () => null);
 
-  useGSAP(
+  useScene(
     () => {
       const q = gsap.utils.selector(root);
       const scrollTrigger = { trigger: q("[data-gate]")[0], start: "top 82%", end: "top 12%", scrub: 0.8 };
@@ -43,7 +44,7 @@ export function Season() {
         gsap.from(el, { y: 90 + i * 50, rotate: i - 1 ? (i ? 4 : -4) : 0, autoAlpha: 0, duration: 1.3, scrollTrigger: { trigger: el, start: "top 98%", once: true } });
       });
     },
-    { scope: root },
+    root,
   );
 
   return (

@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { reasons } from "@/data/content";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useScene } from "@/lib/scene";
 
 /** Hình vẽ tay bằng nét, tự vẽ ra khi cuộn tới. */
 const drawings: Record<(typeof reasons)[number]["icon"], string[]> = {
@@ -17,13 +18,13 @@ const drawings: Record<(typeof reasons)[number]["icon"], string[]> = {
 
 export function Reasons() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(
+  useScene(
     () => {
       gsap.utils.toArray<HTMLElement>("[data-reason]").forEach((el) => {
         gsap.from(el.querySelectorAll("path"), { drawSVG: "0%", duration: 1.4, stagger: 0.18, ease: "power2.inOut", scrollTrigger: { trigger: el, start: "top 86%", once: true } });
       });
     },
-    { scope: root },
+    root,
   );
   return (
     <section ref={root} id="vi-sao" className="grid bg-forest text-cream wide:grid-cols-[0.8fr_1fr]">
