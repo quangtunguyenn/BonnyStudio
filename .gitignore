@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*
+.vercel
+*.tsbuildinfo
+
+# Ảnh gốc của khách: chỉ cần khi chạy npm run images
+photos-data
+favicon-bonny-studio
+*-Photoroom.png
+icon-512-logo-day-du.png

@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+/* Màu theo hồ sơ khách: xanh rêu và đỏ gạch lấy đúng từ logo, trắng kem, nâu gấu bông */
+@theme {
+  --color-cream: #fbf9f1;
+  --color-milk: #fffdf8;
+  --color-wool: #f1ecdd;
+  --color-forest: #33604b;
+  --color-forest-deep: #21412f;
+  --color-sage: #dde7d8;
+  --color-moss: #8fae97;
+  --color-brick: #ab4531;
+  --color-brick-deep: #8f3524;
+  --color-bear: #85583b;
+  --color-ink: #1f3329;
+  --color-soft: #55675c;
+
+  --font-serif: var(--font-petrona), Georgia, serif;
+  --font-sans: var(--font-madefor), system-ui, sans-serif;
+
+  --text-hero: clamp(3rem, 1.55rem + 5.1vw, 6.75rem);
+  --text-title: clamp(2.3rem, 1.6rem + 2.8vw, 4.5rem);
+  --text-head: clamp(1.65rem, 1.35rem + 1.1vw, 2.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Thanh nav nổi: khoảng hở trên, chiều cao, và phần đỉnh trang bị nó chiếm */
+  --bar-gap: 0.75rem;
+  --bar: 3.75rem;
+  --head: 5.25rem;
+  --room: clamp(4.5rem, 2.8rem + 6vw, 9rem);
+}
+
+/* Khớp với hằng WIDE trong src/lib/gsap.ts */
+@custom-variant wide (@media (min-width: 1024px) and (orientation: landscape));
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-anchor: none;
+    /* Section nào cũng có đệm trên, chỉ cần chừa thêm chút cho thanh nav */
+    scroll-padding-top: 1.75rem;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-moss);
+    color: var(--color-forest-deep);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  button,
+  label,
+  select {
+    cursor: pointer;
+  }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@utility serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+@utility gutter {
+  padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+}
+@utility room {
+  padding-block: var(--room);
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 99px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.35s, color 0.35s, transform 0.6s var(--ease-soft);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+@utility btn-cream {
+  background: var(--color-cream);
+  color: var(--color-forest-deep);
+  &:hover {
+    background: #dfe8d9;
+  }
+}
+@utility btn-forest {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  &:hover {
+    background: var(--color-forest-deep);
+  }
+}
+@utility link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: text-underline-offset 0.35s var(--ease-soft);
+  &:hover {
+    text-underline-offset: 0.55em;
+  }
+}
+
+/* Logo: ảnh trong suốt dùng làm mặt nạ, màu theo chữ */
+.logo {
+  display: block;
+  aspect-ratio: 1398 / 835;
+  background: currentColor;
+  mask: url("/logo.webp") center / contain no-repeat;
+}
+
+.nav-bar {
+  --shade: 1;
+  border-radius: clamp(1.6rem, 2.4vw, 2.1rem);
+  background: var(--color-milk);
+  box-shadow: 0 0.75rem 2.25rem rgb(31 51 41 / calc(var(--shade) * 0.16)), 0 1px 3px rgb(31 51 41 / calc(var(--shade) * 0.1));
+}
+/* Chữ hoa nhỏ giãn cách, gạch chân mọc từ giữa */
+.nav-link {
+  position: relative;
+  padding-block: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.11em 0.3rem 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.6s var(--ease-soft);
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  border-radius: 1.2rem;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.35s;
+  &:hover {
+    background: var(--color-forest-deep);
+  }
+}
+
+/* ───────── Màn mở đầu (Intro.tsx) ───────── */
+.pen {
+  stroke-dasharray: 1;
+  animation: draw cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+html[data-intro] :is(.hero-window, .hero-line path, .hero-rise > span, .hero-fade) {
+  animation-play-state: paused;
+}
+/* Trước khi màn cuốn lên, thanh nav còn trống: logo thật nhường chỗ cho logo đang bay tới */
+html[data-intro] :is([data-nav-logo], [data-nav-item]) {
+  opacity: 0;
+}
+
+/* ───────── Hero ───────── */
+.hero-stage {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  min-height: 100svh;
+  align-content: center;
+  gap: 1.75rem;
+  padding-top: calc(var(--head) + 1rem);
+  padding-bottom: 5.5rem;
+}
+.hero-slot {
+  position: relative;
+  aspect-ratio: 100 / 64;
+  width: min(100%, 40rem);
+  justify-self: center;
+}
+.hero-window {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#cloud-clip);
+  background: #dcc09a;
+  animation: puff 1.7s 0.15s var(--ease-soft) both;
+}
+.hero-window > div,
+.hero-zoom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 135%;
+  aspect-ratio: 1.5;
+  transform: translate(-46%, -50%);
+}
+.hero-line {
+  position: absolute;
+  inset: -7.5%;
+  width: 115%;
+  height: 115%;
+  overflow: visible;
+}
+.hero-line path {
+  stroke-dasharray: 1.1;
+  animation: draw 2.6s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.hero-full {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+}
+.hero-full > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.hero-rise > span {
+  display: block;
+  animation: rise 1.2s var(--ease-soft) both;
+}
+.hero-rise > span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.hero-rise > span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.hero-fade {
+  animation: rise 1.2s 0.45s var(--ease-soft) both;
+}
+.drift {
+  animation: drift 9s ease-in-out infinite alternate;
+}
+@keyframes puff {
+  from {
+    transform: scale(0.45);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(45%);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(2.5rem);
+  }
+}
+
+/* ───────── Thước đo chiều cao ───────── */
+.ruler {
+  background: repeating-linear-gradient(to bottom, currentColor 0 1.5px, transparent 1.5px 100%) 0 0 / 0.75rem calc(100% / 40) repeat-y,
+    repeating-linear-gradient(to bottom, currentColor 0 1.5px, transparent 1.5px 100%) 0 0 / 1.6rem calc(100% / 8) repeat-y;
+}
+
+/* ───────── Phông giấy concept ───────── */
+.stage {
+  display: grid;
+}
+.sheet {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: clip;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0) 9%, rgb(255 255 255 / 0.1) 55%, rgb(0 0 0 / 0.06));
+}
+/* Thanh gỗ nặng ở mép dưới phông giấy */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.75rem;
+  background: linear-gradient(#b98d65, #85583b 60%, #61402a);
+}
+.roll {
+  height: 1.75rem;
+  border-radius: 99px;
+  background: linear-gradient(#61402a, #b98d65 30%, #85583b 60%, #4d3220);
+}
+.layout {
+  display: grid;
+  gap: clamp(0.5rem, 0.9vw, 0.9rem);
+  width: 100%;
+  max-width: 44rem;
+  aspect-ratio: 0.86;
+}
+.layout > button {
+  position: relative;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.18);
+}
+.layout img {
+  transition: scale 1.1s var(--ease-soft);
+}
+.layout > button:hover img {
+  scale: 1.05;
+}
+/* Bố cục chong chóng: hai ảnh đứng, một ảnh ngang, một ảnh vuông */
+.layout-pinwheel {
+  grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+  & > :nth-child(1) {
+    grid-area: 2 / 1 / 9 / 6;
+  }
+  & > :nth-child(2) {
+    grid-area: 1 / 6 / 6 / 10;
+  }
+  & > :nth-child(3) {
+    grid-area: 6 / 6 / 13 / 13;
+  }
+  & > :nth-child(4) {
+    grid-area: 9 / 2 / 13 / 6;
+  }
+}
+/* Bố cục vòm: góc trên trái và góc dưới phải bo tròn */
+.layout-arch {
+  grid-template: repeat(12, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  & > :nth-child(1) {
+    grid-area: 1 / 1 / 8 / 2;
+    border-radius: 99rem 99rem 0 0;
+  }
+  & > :nth-child(2) {
+    grid-area: 1 / 2 / 7 / 3;
+  }
+  & > :nth-child(3) {
+    grid-area: 8 / 1 / 13 / 2;
+  }
+  & > :nth-child(4) {
+    grid-area: 7 / 2 / 13 / 3;
+    border-radius: 0 0 99rem 99rem;
+  }
+}
+/* Bố cục album ba ảnh */
+.layout-trio {
+  grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+  & > :nth-child(1) {
+    grid-area: 1 / 1 / 13 / 8;
+    border-radius: 99rem 99rem 0 0;
+  }
+  & > :nth-child(2) {
+    grid-area: 2 / 8 / 8 / 13;
+  }
+  & > :nth-child(3) {
+    grid-area: 8 / 8 / 13 / 13;
+    border-radius: 0 0 99rem 0;
+  }
+}
+/* Vân giấy mịn cho các phần nền sáng */
+/* Câu giới thiệu: khung đứng yên trong lúc chữ hiện dần (About.tsx) */
+.story-track {
+  height: 200svh;
+}
+.story-pane {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-top: var(--head);
+  padding-bottom: 1rem;
+}
+.grain {
+  background-image: url("/paper.webp");
+}
+/* Viền răng cưa như con tem, theo khung ảnh trên poster Little Sheep */
+.stamp {
+  --r: 7px;
+  padding: calc(var(--r) * 2.2);
+  background: #fffdf7;
+  mask: radial-gradient(circle at center, #0000 var(--r), #000 calc(var(--r) + 0.5px)) calc(var(--r) * -1.5) calc(var(--r) * -1.5) / calc(var(--r) * 3) calc(var(--r) * 3) round, linear-gradient(#000 0 0) center / calc(100% - var(--r) * 3) calc(100% - var(--r) * 3) no-repeat;
+}
+
+/* ───────── Form ───────── */
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  border-bottom: 1.5px solid rgb(51 96 75 / 0.35);
+  background: transparent;
+  padding: 0.6rem 0;
+  color: var(--color-ink);
+  border-radius: 0;
+  transition: border-color 0.3s;
+  &:hover,
+  &:focus {
+    border-color: var(--color-forest);
+  }
+  &:focus {
+    outline: none;
+    box-shadow: 0 1.5px 0 var(--color-forest);
+  }
+  &::placeholder {
+    color: #6f7f75;
+  }
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  border: 1.5px solid rgb(51 96 75 / 0.3);
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  &:hover {
+    border-color: var(--color-forest);
+  }
+  &:has(:checked) {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+}
+
+/* Hộp xem ảnh */
+.viewer {
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: rgb(24 44 34 / 0.97);
+  color: var(--color-cream);
+  &[open] {
+    animation: fade 0.4s both;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  :root {
+    --bar-gap: 1.1rem;
+    --bar: 4.75rem;
+    --head: 6.75rem;
+  }
+  .hero-track {
+    height: 230svh;
+  }
+  .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 3vw;
+    padding-block: var(--head) 2rem;
+  }
+  .hero-slot {
+    width: min(100%, 118svh);
+  }
+  .nav-cta {
+    min-height: 3.4rem;
+    padding-inline: 1.9rem;
+    border-radius: 1.5rem;
+  }
+  .steps-track {
+    height: 420svh;
+  }
+  .layout {
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .layout-arch {
+    max-width: 40rem;
+  }
+  .layout-trio {
+    max-width: 46rem;
+  }
+}

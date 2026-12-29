@@ -1,0 +1,434 @@
+{
+  "about/bears": [
+    1365,
+    860
+  ],
+  "about/gift": [
+    1365,
+    1782
+  ],
+  "about/sister": [
+    1365,
+    2048
+  ],
+  "baby/autumn-1": [
+    1366,
+    2048
+  ],
+  "baby/autumn-2": [
+    1366,
+    1802
+  ],
+  "baby/autumn-3": [
+    1366,
+    1802
+  ],
+  "baby/autumn-4": [
+    1366,
+    1802
+  ],
+  "baby/bear-1": [
+    1366,
+    2048
+  ],
+  "baby/bear-2": [
+    1366,
+    1782
+  ],
+  "baby/bear-3": [
+    1366,
+    1782
+  ],
+  "baby/bear-4": [
+    1366,
+    1782
+  ],
+  "baby/bunny-1": [
+    1354,
+    1843
+  ],
+  "baby/bunny-2": [
+    1354,
+    1761
+  ],
+  "baby/bunny-3": [
+    1354,
+    1761
+  ],
+  "baby/bunny-4": [
+    1354,
+    1782
+  ],
+  "baby/tet-1": [
+    1366,
+    1802
+  ],
+  "baby/tet-2": [
+    1366,
+    1761
+  ],
+  "baby/tet-3": [
+    1920,
+    1088
+  ],
+  "baby/tet-4": [
+    1366,
+    1782
+  ],
+  "baby/xuan-1": [
+    1366,
+    1597
+  ],
+  "baby/xuan-2": [
+    1366,
+    1782
+  ],
+  "baby/xuan-3": [
+    1366,
+    1761
+  ],
+  "baby/xuan-4": [
+    1366,
+    1782
+  ],
+  "birthday/cookies-1": [
+    1365,
+    1802
+  ],
+  "birthday/cookies-2": [
+    1365,
+    1802
+  ],
+  "birthday/cookies-3": [
+    1365,
+    1802
+  ],
+  "birthday/cookies-4": [
+    1365,
+    1802
+  ],
+  "birthday/happy-1": [
+    1365,
+    1782
+  ],
+  "birthday/happy-2": [
+    1365,
+    1782
+  ],
+  "birthday/happy-3": [
+    1365,
+    1782
+  ],
+  "birthday/happy-4": [
+    1365,
+    1782
+  ],
+  "birthday/prince-1": [
+    1700,
+    1365
+  ],
+  "birthday/prince-2": [
+    1365,
+    1782
+  ],
+  "birthday/prince-3": [
+    1365,
+    1782
+  ],
+  "birthday/prince-4": [
+    1365,
+    1782
+  ],
+  "birthday/vacation-1": [
+    1365,
+    1782
+  ],
+  "birthday/vacation-2": [
+    1365,
+    1782
+  ],
+  "birthday/vacation-3": [
+    1365,
+    1782
+  ],
+  "book/yawn": [
+    1387,
+    1638
+  ],
+  "care/hands": [
+    1366,
+    1802
+  ],
+  "family/gia-1": [
+    1366,
+    2048
+  ],
+  "family/gia-2": [
+    1366,
+    1946
+  ],
+  "family/gia-3": [
+    1920,
+    1281
+  ],
+  "family/gia-4": [
+    1366,
+    1782
+  ],
+  "family/nhu-1": [
+    1365,
+    1761
+  ],
+  "family/nhu-2": [
+    1920,
+    1920
+  ],
+  "family/nhu-3": [
+    1920,
+    1281
+  ],
+  "family/phuc-1": [
+    1366,
+    1782
+  ],
+  "family/phuc-2": [
+    1366,
+    1638
+  ],
+  "family/phuc-3": [
+    1920,
+    1281
+  ],
+  "family/phuc-4": [
+    1365,
+    1638
+  ],
+  "family/special-1": [
+    1366,
+    1772
+  ],
+  "family/special-2": [
+    1366,
+    1782
+  ],
+  "family/special-3": [
+    1366,
+    1802
+  ],
+  "family/special-4": [
+    1366,
+    2048
+  ],
+  "family/time-1": [
+    1365,
+    1782
+  ],
+  "family/time-2": [
+    1365,
+    1782
+  ],
+  "family/time-3": [
+    1365,
+    1782
+  ],
+  "family/time-4": [
+    1365,
+    1782
+  ],
+  "hero/sheep": [
+    1920,
+    1280
+  ],
+  "newborn/astro-1": [
+    1366,
+    1823
+  ],
+  "newborn/astro-2": [
+    1366,
+    1761
+  ],
+  "newborn/astro-3": [
+    1920,
+    1281
+  ],
+  "newborn/astro-4": [
+    1366,
+    1843
+  ],
+  "newborn/diary-1": [
+    1366,
+    1782
+  ],
+  "newborn/diary-2": [
+    1365,
+    2048
+  ],
+  "newborn/diary-3": [
+    1920,
+    1050
+  ],
+  "newborn/diary-4": [
+    1365,
+    1761
+  ],
+  "newborn/sheep-1": [
+    1387,
+    1772
+  ],
+  "newborn/sheep-2": [
+    1386,
+    1720
+  ],
+  "newborn/sheep-3": [
+    1920,
+    1280
+  ],
+  "newborn/sheep-4": [
+    1920,
+    1280
+  ],
+  "newborn/xmas-1": [
+    1366,
+    2048
+  ],
+  "newborn/xmas-2": [
+    1366,
+    1782
+  ],
+  "newborn/xmas-3": [
+    1920,
+    1281
+  ],
+  "newborn/xmas-4": [
+    1366,
+    1782
+  ],
+  "season/be": [
+    1366,
+    1802
+  ],
+  "season/lan": [
+    1920,
+    1088
+  ],
+  "season/nha": [
+    1366,
+    1638
+  ],
+  "season/xuan": [
+    1366,
+    1597
+  ],
+  "step/baby": [
+    1366,
+    1761
+  ],
+  "step/baby-2": [
+    1366,
+    2048
+  ],
+  "step/birthday": [
+    1365,
+    1802
+  ],
+  "step/birthday-2": [
+    1700,
+    1365
+  ],
+  "step/family": [
+    1366,
+    2048
+  ],
+  "step/family-2": [
+    1366,
+    1802
+  ],
+  "step/newborn": [
+    1366,
+    1761
+  ],
+  "step/newborn-2": [
+    1920,
+    1050
+  ],
+  "wall/astro": [
+    640,
+    960
+  ],
+  "wall/autumn": [
+    640,
+    736
+  ],
+  "wall/birdy": [
+    640,
+    960
+  ],
+  "wall/cookies": [
+    640,
+    640
+  ],
+  "wall/cuddly": [
+    640,
+    960
+  ],
+  "wall/loading": [
+    640,
+    640
+  ],
+  "wall/one": [
+    640,
+    640
+  ],
+  "wall/phuc-xuan": [
+    640,
+    960
+  ],
+  "wall/polaroid": [
+    640,
+    640
+  ],
+  "wall/scallop": [
+    640,
+    640
+  ],
+  "wall/sheep": [
+    640,
+    640
+  ],
+  "wall/smiles": [
+    640,
+    802
+  ],
+  "wall/special": [
+    640,
+    960
+  ],
+  "wall/sweet": [
+    640,
+    960
+  ],
+  "wall/tet": [
+    640,
+    960
+  ],
+  "wall/time": [
+    640,
+    713
+  ],
+  "wall/trung-thu": [
+    640,
+    960
+  ],
+  "wall/vacation": [
+    640,
+    640
+  ],
+  "wall/van-phuc": [
+    640,
+    640
+  ],
+  "wall/xuan-hoa": [
+    640,
+    640
+  ]
+}
